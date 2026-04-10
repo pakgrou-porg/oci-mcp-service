@@ -1,0 +1,209 @@
+# OCI MCP Service Helm Chart — Default Values
+# For production, override with values-production.yaml
+
+replicaCount: 2
+
+image:
+  repository: ghcr.io/oracle/oci-mcp-service
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: "oci-mcp-service"
+
+# ─────────────────────────────────────────────────────────────
+# Service Account & Workload Identity
+# ─────────────────────────────────────────────────────────────
+serviceAccount:
+  create: true
+  annotations:
+    # OCI Workload Identity binding
+    iam.oracle.com/instance-principals: "true"
+  name: ""
+
+# ─────────────────────────────────────────────────────────────
+# Pod Security & Resource Limits
+# ─────────────────────────────────────────────────────────────
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+# ─────────────────────────────────────────────────────────────
+# Node Selection & Affinity
+# ─────────────────────────────────────────────────────────────
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+# ─────────────────────────────────────────────────────────────
+# Autoscaling (HPA)
+# ─────────────────────────────────────────────────────────────
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+# ─────────────────────────────────────────────────────────────
+# Ingress Configuration
+# ─────────────────────────────────────────────────────────────
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+  hosts:
+    - host: mcp.example.oracle.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: mcp-tls-secret
+      hosts:
+        - mcp.example.oracle.com
+
+# ─────────────────────────────────────────────────────────────
+# mTLS Configuration
+# ─────────────────────────────────────────────────────────────
+mTLS:
+  enabled: true
+  certManager:
+    enabled: true
+    issuer:
+      name: letsencrypt-prod
+      kind: ClusterIssuer
+  certSecret:
+    name: mcp-tls-cert
+    caName: mcp-ca-cert
+
+# ─────────────────────────────────────────────────────────────
+# OCI Configuration
+# ─────────────────────────────────────────────────────────────
+oci:
+  region: us-ashburn-1
+  configSecret: oci-config-secret
+  tenancy: ""
+  user: ""
+  fingerprint: ""
+
+# ─────────────────────────────────────────────────────────────
+# Vault Integration
+# ─────────────────────────────────────────────────────────────
+vault:
+  enabled: true
+  provider: oci  # oci | hashicorp
+  oci:
+    vaultId: ""
+    secretId: ""
+  hashicorp:
+    url: http://vault:8200
+    secretName: vault-token
+
+# ─────────────────────────────────────────────────────────────
+# OPA Sidecar
+# ─────────────────────────────────────────────────────────────
+opa:
+  enabled: true
+  sidecar: true
+  defaultDeny: true
+  image:
+    repository: openpolicyagent/opa
+    tag: "0.60.0"
+  policies:
+    - name: write-scope
+      path: /policies/write-scope.rego
+    - name: compartment-isolation
+      path: /policies/compartment-isolation.rego
+
+# ─────────────────────────────────────────────────────────────
+# Observability (Prometheus + Grafana)
+# ─────────────────────────────────────────────────────────────
+observability:
+  metrics:
+    enabled: true
+    port: 8080
+    path: /metrics
+    serviceMonitor:
+      enabled: true
+      interval: 15s
+      scrapeTimeout: 10s
+  logging:
+    level: INFO
+    format: json
+    correlationId: true
+
+# ─────────────────────────────────────────────────────────────
+# Network Policies
+# ─────────────────────────────────────────────────────────────
+networkPolicy:
+  enabled: true
+  defaultDeny: true
+  allowFrom:
+    - namespace: monitoring
+    - namespace: ingress-nginx
+  allowTo:
+    - namespace: vault
+    - namespace: opa
+
+# ─────────────────────────────────────────────────────────────
+# Health Checks
+# ─────────────────────────────────────────────────────────────
+healthCheck:
+  path: /health
+  port: 8080
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 5
+  successThreshold: 1
+  failureThreshold: 3
+
+readinessCheck:
+  path: /ready
+  port: 8080
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  timeoutSeconds: 3
+  successThreshold: 1
+  failureThreshold: 3
+
+# ─────────────────────────────────────────────────────────────
+# Environment Variables
+# ─────────────────────────────────────────────────────────────
+env:
+  - name: LOG_LEVEL
+    value: INFO
+  - name: OPA_URL
+    value: http://localhost:8181
+  - name: VAULT_PROVIDER
+    value: oci
+
+# ─────────────────────────────────────────────────────────────
+# Secret References (mounted as env vars)
+# ─────────────────────────────────────────────────────────────
+secretEnv:
+  OCI_CONFIG_FILE: /etc/oci/config
+  VAULT_TOKEN: /etc/vault/token

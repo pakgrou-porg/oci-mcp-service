@@ -1,0 +1,218 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4",
+  "serialNumber": "urn:uuid:a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-04-09T18:05:00Z",
+    "tools": [{
+      "vendor": "OCI Admin Team",
+      "name": "sbom-generator",
+      "version": "1.0.0"
+    }],
+    "component": {
+      "type": "application",
+      "name": "oci-mcp-service",
+      "version": "0.5.0",
+      "description": "OCI MCP Service - Model Context Protocol server for Oracle Cloud Infrastructure operations across multiple regions",
+      "purl": "pkg:pypi/oci-mcp-service@0.5.0",
+      "supplier": {
+        "name": "OCI Admin Team",
+        "url": "https://github.com/oci-admin-skill"
+      },
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{
+        "type": "vcs",
+        "url": "https://github.com/oci-admin-skill/mcp-service"
+      }]
+    },
+    "manufacture": {
+      "name": "OCI Admin Team",
+      "url": "https://github.com/oci-admin-skill"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/fastmcp@3.2.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "fastmcp",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/fastmcp@3.2.0",
+      "description": "FastMCP framework for building MCP servers",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/fastmcp/3.2.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi:mcp@1.20.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "mcp",
+      "version": "1.20.0",
+      "purl": "pkg:pypi/mcp@1.20.0",
+      "description": "Model Context Protocol SDK",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/mcp/1.20.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/oci@2.169.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "oci",
+      "version": "2.169.0",
+      "purl": "pkg:pypi/oci@2.169.0",
+      "description": "Oracle Cloud Infrastructure Python SDK",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/oci/2.169.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/uvicorn@0.30.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "uvicorn",
+      "version": "0.30.0",
+      "purl": "pkg:pypi/uvicorn@0.30.0",
+      "description": "ASGI server implementation",
+      "licenses": [{"license": {"id": "BSD-3-Clause"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/uvicorn/0.30.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-settings@2.0.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "pydantic-settings",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/pydantic-settings@2.0.0",
+      "description": "Settings management with pydantic",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/pydantic-settings/2.0.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic@2.0.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "pydantic",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/pydantic@2.0.0",
+      "description": "Data validation using Python type hints",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/pydantic/2.0.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/structlog@24.0.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "structlog",
+      "version": "24.0.0",
+      "purl": "pkg:pypi/structlog@24.0.0",
+      "description": "Structured logging for Python",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/structlog/24.0.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/prometheus-client@0.19.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "prometheus-client",
+      "version": "0.19.0",
+      "purl": "pkg:pypi/prometheus-client@0.19.0",
+      "description": "Prometheus instrumentation library for Python",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/prometheus-client/0.19.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpx@0.27.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "httpx",
+      "version": "0.27.0",
+      "purl": "pkg:pypi/httpx@0.27.0",
+      "description": "HTTP client for Python",
+      "licenses": [{"license": {"id": "BSD-3-Clause"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/httpx/0.27.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/hvac@2.4.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "hvac",
+      "version": "2.4.0",
+      "purl": "pkg:pypi/hvac@2.4.0",
+      "description": "HashiCorp Vault API client for Python",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/hvac/2.4.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest@8.0.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "pytest",
+      "version": "8.0.0",
+      "purl": "pkg:pypi/pytest@8.0.0",
+      "description": "Testing framework for Python",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/pytest/8.0.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest-asyncio@0.23.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "pytest-asyncio",
+      "version": "0.23.0",
+      "purl": "pkg:pypi/pytest-asyncio@0.23.0",
+      "description": "Pytest support for asyncio",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/pytest-asyncio/0.23.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest-cov@5.0.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "pytest-cov",
+      "version": "5.0.0",
+      "purl": "pkg:pypi/pytest-cov@5.0.0",
+      "description": "Coverage plugin for pytest",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/pytest-cov/5.0.0"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/ruff@0.5.0",
+      "supplier": {"name": "PyPI", "url": "https://pypi.org" },
+      "name": "ruff",
+      "version": "0.5.0",
+      "purl": "pkg:pypi/ruff@0.5.0",
+      "description": "Fast Python linter and formatter",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "distribution", "url": "https://pypi.org/project/ruff/0.5.0"}]
+    }
+  ],
+  "dependencies": [
+    {"ref": "pkg:pypi/oci-mcp-service@0.5.0", "dependsOn": [
+      "pkg:pypi/fastmcp@3.2.0",
+      "pkg:pypi/mcp@1.20.0",
+      "pkg:pypi/oci@2.169.0",
+      "pkg:pypi/uvicorn@0.30.0",
+      "pkg:pypi/pydantic-settings@2.0.0",
+      "pkg:pypi/pydantic@2.0.0",
+      "pkg:pypi/structlog@24.0.0",
+      "pkg:pypi/prometheus-client@0.19.0",
+      "pkg:pypi/httpx@0.27.0",
+      "pkg:pypi/hvac@2.4.0"
+    ]},
+    {"ref": "pkg:pypi/fastmcp@3.2.0", "dependsOn": []},
+    {"ref": "pkg:pypi/mcp@1.20.0", "dependsOn": []},
+    {"ref": "pkg:pypi/oci@2.169.0", "dependsOn": []},
+    {"ref": "pkg:pypi/uvicorn@0.30.0", "dependsOn": []},
+    {"ref": "pkg:pypi/pydantic-settings@2.0.0", "dependsOn": []},
+    {"ref": "pkg:pypi/pydantic@2.0.0", "dependsOn": []},
+    {"ref": "pkg:pypi/structlog@24.0.0", "dependsOn": []},
+    {"ref": "pkg:pypi/prometheus-client@0.19.0", "dependsOn": []},
+    {"ref": "pkg:pypi/httpx@0.27.0", "dependsOn": []},
+    {"ref": "pkg:pypi/hvac@2.4.0", "dependsOn": []},
+    {"ref": "pkg:pypi/pytest@8.0.0", "dependsOn": []},
+    {"ref": "pkg:pypi/pytest-asyncio@0.23.0", "dependsOn": []},
+    {"ref": "pkg:pypi/pytest-cov@5.0.0", "dependsOn": []},
+    {"ref": "pkg:pypi/ruff@0.5.0", "dependsOn": []}
+  ]
+}

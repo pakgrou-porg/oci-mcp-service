@@ -1,0 +1,42 @@
+{
+  "internal": [
+    {
+      "type": "VCN",
+      "name": "vcn-20240717-1801",
+      "id": "ocid1.vcn.oc1.phx.amaaaaaatr7ig7aawo24fbyqdphtinvhn2ohf6csbipvu7efomgdyqobkbsa",
+      "region": "us-phoenix-1",
+      "cidr": "10.0.0.0/16"
+    },
+    {
+      "type": "Internet Gateway",
+      "name": "Internet Gateway vcn-20240717-1801",
+      "id": "ocid1.internetgateway.oc1.phx.aaaaaaaatk7uyvczmtkrvpr7xhgc3425wlpfbengm343xx7edlseqelwuiwq",
+      "region": "us-phoenix-1",
+      "state": "AVAILABLE"
+    }
+  ],
+  "inbound": [],
+  "outbound": [],
+  "policies": [
+    {
+      "type": "IAM Policy",
+      "name": "PSM-root-policy",
+      "id": "ocid1.policy.oc1..aaaaaaaacltk5sdxyr73u5fgsbqtqixgjugsj5ieopfs3zirvh6b6nutnhqa",
+      "compartment": "ocid1.tenancy.oc1..aaaaaaaa4yalk3rotsz2d5enoxul4q5mldkbz562dcehkqjpdqe4apvlcxpq",
+      "statement": "allow any-user to manage all-resources in compartment managedcompartmentforpaas where request.instan"
+    },
+    {
+      "type": "IAM Policy",
+      "name": "wls-service-policy",
+      "id": "ocid1.policy.oc1..aaaaaaaayqwij6ffbfmma4h57attnoija5psylzu2bdkrfl42hww5iybdrka",
+      "compartment": "ocid1.tenancy.oc1..aaaaaaaa4yalk3rotsz2d5enoxul4q5mldkbz562dcehkqjpdqe4apvlcxpq",
+      "statement": "Allow dynamic-group wls-wlsc-principal-group to manage virtual-network-family in compartment id ocid"
+    }
+  ],
+  "locks": [
+    {
+      "note": "Resource locks would need individual resource checks",
+      "recommendation": "Check OCI Console for lock icons on resources"
+    }
+  ]
+}

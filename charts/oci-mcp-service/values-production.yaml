@@ -1,0 +1,181 @@
+# OCI MCP Service — Production Values Override
+# Use with: helm install oci-mcp -f values.yaml -f values-production.yaml
+
+replicaCount: 3
+
+image:
+  repository: ghcr.io/oracle/oci-mcp-service
+  pullPolicy: Always
+  tag: "latest"
+
+# Production Service Account with Workload Identity
+serviceAccount:
+  create: true
+  annotations:
+    iam.oracle.com/instance-principals: "true"
+    iam.oracle.com/compartment-id: "ocid1.compartment.oc1.."
+
+# Strict Pod Security
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+# Production Resource Limits
+resources:
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+# Production Autoscaling
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 20
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 70
+
+# Production Ingress with TLS
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/rate-limit-window: "1m"
+  hosts:
+    - host: mcp.oracle.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: mcp-production-tls
+      hosts:
+        - mcp.oracle.example.com
+
+# Production mTLS with Cert-Manager
+mTLS:
+  enabled: true
+  certManager:
+    enabled: true
+    issuer:
+      name: letsencrypt-prod
+      kind: ClusterIssuer
+  certSecret:
+    name: mcp-production-tls-cert
+    caName: mcp-production-ca-cert
+
+# Production OCI Configuration
+oci:
+  region: us-ashburn-1
+  configSecret: oci-production-config
+  tenancy: "ocid1.tenancy.oc1.."
+  user: "ocid1.user.oc1.."
+  fingerprint: "xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx"
+
+# Production Vault (OCI Vault)
+vault:
+  enabled: true
+  provider: oci
+  oci:
+    vaultId: "ocid1.vault.oc1.."
+    secretId: "ocid1.secret.oc1.."
+  hashicorp:
+    url: ""
+    secretName: ""
+
+# Production OPA with Strict Policies
+opa:
+  enabled: true
+  sidecar: true
+  defaultDeny: true
+  image:
+    repository: openpolicyagent/opa
+    tag: "0.60.0"
+  policies:
+    - name: write-scope
+      path: /policies/write-scope.rego
+    - name: compartment-isolation
+      path: /policies/compartment-isolation.rego
+    - name: rate-limiting
+      path: /policies/rate-limiting.rego
+    - name: audit-logging
+      path: /policies/audit-logging.rego
+
+# Production Observability
+observability:
+  metrics:
+    enabled: true
+    port: 8080
+    path: /metrics
+    serviceMonitor:
+      enabled: true
+      interval: 10s
+      scrapeTimeout: 5s
+  logging:
+    level: WARN
+    format: json
+    correlationId: true
+
+# Strict Network Policies
+networkPolicy:
+  enabled: true
+  defaultDeny: true
+  allowFrom:
+    - namespace: monitoring
+    - namespace: ingress-nginx
+    - namespace: cert-manager
+  allowTo:
+    - namespace: vault
+    - namespace: opa
+    - namespace: kube-system
+
+# Production Health Checks
+healthCheck:
+  path: /health
+  port: 8080
+  initialDelaySeconds: 15
+  periodSeconds: 10
+  timeoutSeconds: 5
+  successThreshold: 1
+  failureThreshold: 3
+
+readinessCheck:
+  path: /ready
+  port: 8080
+  initialDelaySeconds: 10
+  periodSeconds: 5
+  timeoutSeconds: 3
+  successThreshold: 1
+  failureThreshold: 3
+
+# Production Environment Variables
+env:
+  - name: LOG_LEVEL
+    value: WARN
+  - name: OPA_URL
+    value: http://localhost:8181
+  - name: VAULT_PROVIDER
+    value: oci
+  - name: MTLS_ENABLED
+    value: "true"
+  - name: OPA_DEFAULT_DENY
+    value: "true"
+  - name: AUDIT_LOG_ENABLED
+    value: "true"
+  - name: TOKEN_REFRESH_ENABLED
+    value: "true"

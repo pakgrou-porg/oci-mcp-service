@@ -1,0 +1,23 @@
+services:
+  cis:
+    url: http://localhost:8181
+
+decision_logs:
+  console: {}
+
+labels:
+  app: oci-mcp-service
+  env: development
+
+bundles:
+  policies:
+    service: cis
+    polling:
+      min_delay_seconds: 5
+      max_delay_seconds: 15
+
+persist:
+  file: /opa/bundle.tar.gz
+
+status:
+  service: cis

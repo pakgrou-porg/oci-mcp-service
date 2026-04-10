@@ -1,0 +1,54 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "oci-mcp-service.fullname" . }}
+  labels:
+    {{- include "oci-mcp-service.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mcp-service
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "oci-mcp-service.selectorLabels" . | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    {{- if .Values.networkPolicy.defaultDeny }}
+    # Allow only from specified namespaces
+    {{- range .Values.networkPolicy.allowFrom }}
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: {{ .namespace }}
+      ports:
+        - protocol: TCP
+          port: {{ $.Values.observability.metrics.port }}
+    {{- end }}
+    {{- else }}
+    # Allow all ingress (development)
+    - {}
+    {{- end }}
+  egress:
+    {{- if .Values.networkPolicy.defaultDeny }}
+    # Allow only to specified namespaces
+    {{- range .Values.networkPolicy.allowTo }}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              name: {{ .namespace }}
+    {{- end }}
+    # Allow DNS resolution
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+    {{- else }}
+    # Allow all egress (development)
+    - {}
+    {{- end }}
+{{- end }}

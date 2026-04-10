@@ -1,0 +1,31 @@
+apiVersion: v2
+name: oci-mcp-service
+description: Oracle Cloud Infrastructure Administrative MCP Service with mTLS, Vault, and OPA
+type: application
+version: 0.5.0
+appVersion: "0.5.0"
+keywords:
+  - oci
+  - mcp
+  - oracle-cloud
+  - infrastructure
+  - security
+  - mTLS
+  - vault
+  - opa
+home: https://github.com/oracle/oci-mcp-service
+sources:
+  - https://github.com/oracle/oci-mcp-service
+maintainers:
+  - name: Oracle MCP Service Team
+    email: mcp-team@oracle.com
+icon: https://www.oracle.com/asset/web/favicons/favicon-32.png
+custom:
+  compliance:
+    - SOC2
+    - ISO27001
+    - CIS
+  security:
+    mTLS: true
+    OPA: true
+    Vault: true

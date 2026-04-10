@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-04-10T13:59:54.862975",
+  "total_resources": 0,
+  "regions_scanned": [
+    "us-ashburn-1",
+    "uk-london-1",
+    "us-phoenix-1"
+  ],
+  "summary_by_compartment": {},
+  "summary_by_region": {},
+  "resources_by_region_compartment": {}
+}

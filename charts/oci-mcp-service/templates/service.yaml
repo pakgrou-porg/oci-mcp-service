@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "oci-mcp-service.fullname" . }}
+  labels:
+    {{- include "oci-mcp-service.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mcp-service
+  annotations:
+    {{- toYaml .Values.service.annotations | nindent 4 }}
+spec:
+  type: {{ .Values.service.type | default "ClusterIP" }}
+  ports:
+    - port: {{ include "oci-mcp-service.servicePort" . }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "oci-mcp-service.selectorLabels" . | nindent 4 }}

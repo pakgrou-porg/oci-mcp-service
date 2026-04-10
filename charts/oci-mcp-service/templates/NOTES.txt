@@ -1,0 +1,76 @@
+═══════════════════════════════════════════════════════════════
+  OCI MCP Service - Helm Chart Installation Complete
+═══════════════════════════════════════════════════════════════
+
+Chart Version: {{ .Chart.Version }}
+App Version: {{ .Chart.AppVersion }}
+Release: {{ .Release.Name }}
+Namespace: {{ .Release.Namespace }}
+
+📦 DEPLOYMENT STATUS
+───────────────────────────────────────────────────────────────
+{{- if .Values.autoscaling.enabled }}
+Replicas: {{ .Values.autoscaling.minReplicas }}-{{ .Values.autoscaling.maxReplicas }} (HPA enabled)
+{{- else }}
+Replicas: {{ .Values.replicaCount }}
+{{- end }}
+
+🔐 SECURITY CONFIGURATION
+───────────────────────────────────────────────────────────────
+mTLS: {{ .Values.mTLS.enabled }}
+OPA Sidecar: {{ .Values.opa.enabled }} (default-deny: {{ .Values.opa.defaultDeny }})
+Vault Provider: {{ .Values.vault.provider }}
+Network Policy: {{ .Values.networkPolicy.enabled }} (default-deny: {{ .Values.networkPolicy.defaultDeny }})
+
+📊 ENDPOINTS
+───────────────────────────────────────────────────────────────
+{{- if .Values.ingress.enabled }}
+Ingress URL: https://{{ (index .Values.ingress.hosts 0).host }}
+{{- else }}
+Service: {{ include "oci-mcp-service.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local
+Port: {{ .Values.observability.metrics.port }}
+{{- end }}
+
+Health Check: /health
+Readiness: /ready
+Metrics: /metrics
+
+🔧 NEXT STEPS
+───────────────────────────────────────────────────────────────
+
+1. Verify pods are running:
+   kubectl get pods -l app.kubernetes.io/name={{ include "oci-mcp-service.name" . }} -n {{ .Release.Namespace }}
+
+2. Check mTLS certificates:
+   kubectl get secret {{ .Values.mTLS.certSecret.name }} -n {{ .Release.Namespace }}
+
+3. Test health endpoint:
+   kubectl port-forward svc/{{ include "oci-mcp-service.fullname" . }} 8080:{{ .Values.observability.metrics.port }} -n {{ .Release.Namespace }}
+   curl http://localhost:8080/health
+
+4. View logs:
+   kubectl logs -l app.kubernetes.io/name={{ include "oci-mcp-service.name" . }} -n {{ .Release.Namespace }} -f
+
+5. Access OPA policies:
+   kubectl exec -it <pod-name> -c opa -n {{ .Release.Namespace }} -- curl http://localhost:8181/v1/policies
+
+⚠️  PRODUCTION CHECKLIST
+───────────────────────────────────────────────────────────────
+☐ Update OCI credentials in secret (OCI_USER, OCI_TENANCY, OCI_FINGERPRINT)
+☐ Configure Vault secret ID for OCI Vault provider
+☐ Update TLS certificates with production CA
+☐ Enable audit logging and verify hash chain integrity
+☐ Configure Prometheus alerting rules
+☐ Review OPA policies for production workloads
+☐ Run MVP Gate validation (100 checkpoints)
+
+📚 DOCUMENTATION
+───────────────────────────────────────────────────────────────
+- Sprint 5 Summary: /a0/usr/workdir/.a0proj/_bmad-output/implementation-artifacts/sprint-5-completion-summary-2026-04-09.md
+- Helm Chart: /a0/usr/workdir/oci-mcp-service/charts/oci-mcp-service/
+- Docker Compose: /a0/usr/workdir/oci-mcp-service/docker-compose.yml
+- CI/CD Pipeline: /a0/usr/workdir/oci-mcp-service/.github/workflows/ci-cd.yml
+
+═══════════════════════════════════════════════════════════════
+Thank you for installing OCI MCP Service!
+═══════════════════════════════════════════════════════════════

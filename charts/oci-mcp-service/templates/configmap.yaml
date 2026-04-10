@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "oci-mcp-service.fullname" . }}-config
+  labels:
+    {{- include "oci-mcp-service.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mcp-service
+data:
+  {{- range $key, $value := .Values.env }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}
+  # OPA Configuration
+  OPA_ENABLED: {{ .Values.opa.enabled | quote }}
+  OPA_SIDECAR: {{ .Values.opa.sidecar | quote }}
+  OPA_DEFAULT_DENY: {{ .Values.opa.defaultDeny | quote }}
+  # Observability Configuration
+  OBSERVABILITY_ENABLED: {{ .Values.observability.metrics.enabled | quote }}
+  LOG_FORMAT: {{ .Values.observability.logging.format | quote }}
+  LOG_LEVEL: {{ .Values.observability.logging.level | quote }}
+  # Vault Configuration
+  VAULT_ENABLED: {{ .Values.vault.enabled | quote }}
+  VAULT_PROVIDER: {{ .Values.vault.provider | quote }}
+  {{- if eq .Values.vault.provider "hashicorp" }}
+  VAULT_URL: {{ .Values.vault.hashicorp.url | quote }}
+  {{- end }}

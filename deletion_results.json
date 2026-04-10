@@ -1,0 +1,23 @@
+{
+  "deleted": [
+    "cgDemo_RestrictedAccess (deleting in progress)",
+    "DeveloperLive (deleting in progress)",
+    "mySecurityZoneDemoKFM (deleting in progress)",
+    "smpathak (deleting in progress)",
+    "Sysdig_demo1 (deleting in progress)",
+    "szDemo_SecurityZone (deleting in progress)",
+    "szDns (deleting in progress)",
+    "wafRetirementApp (deleting in progress)"
+  ],
+  "failed": [
+    [
+      "ManagedCompartmentForPaaS",
+      "403: Deleting managed compartment or Listing active resources is not allowed. Compartment Id: ocid1.compartment.oc1..aaaaaaaaeaecs3bj6oxbjmdqwc23zclll3ioft3sxed67todsnuyermnp7ua"
+    ],
+    [
+      "Zones_Demo_2",
+      "429: Tenant has been throttled. Too Many Requests"
+    ]
+  ],
+  "skipped": []
+}

@@ -1,0 +1,183 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "oci-mcp-service.fullname" . }}
+  labels:
+    {{- include "oci-mcp-service.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mcp-service
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "oci-mcp-service.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      labels:
+        {{- include "oci-mcp-service.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: mcp-service
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "oci-mcp-service.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        # ─────────────────────────────────────────────────────────────
+        # Main MCP Service Container
+        # ─────────────────────────────────────────────────────────────
+        - name: mcp-service
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.observability.metrics.port }}
+              protocol: TCP
+          env:
+            {{- range .Values.env }}
+            - name: {{ .name }}
+              value: {{ .value | quote }}
+            {{- end }}
+            {{- range $key, $value := .Values.secretEnv }}
+            - name: {{ $key }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.oci.configSecret }}
+                  key: {{ $key | lower | replace "_" "-" }}
+                  optional: true
+            {{- end }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "oci-mcp-service.fullname" . }}-config
+              optional: true
+            - secretRef:
+                name: {{ .Values.oci.configSecret }}
+              optional: true
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.healthCheck.path }}
+              port: {{ .Values.healthCheck.port }}
+            initialDelaySeconds: {{ .Values.healthCheck.initialDelaySeconds }}
+            periodSeconds: {{ .Values.healthCheck.periodSeconds }}
+            timeoutSeconds: {{ .Values.healthCheck.timeoutSeconds }}
+            successThreshold: {{ .Values.healthCheck.successThreshold }}
+            failureThreshold: {{ .Values.healthCheck.failureThreshold }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.readinessCheck.path }}
+              port: {{ .Values.readinessCheck.port }}
+            initialDelaySeconds: {{ .Values.readinessCheck.initialDelaySeconds }}
+            periodSeconds: {{ .Values.readinessCheck.periodSeconds }}
+            timeoutSeconds: {{ .Values.readinessCheck.timeoutSeconds }}
+            successThreshold: {{ .Values.readinessCheck.successThreshold }}
+            failureThreshold: {{ .Values.readinessCheck.failureThreshold }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: oci-config
+              mountPath: /etc/oci
+              readOnly: true
+            - name: vault-token
+              mountPath: /etc/vault
+              readOnly: true
+            - name: tls-certs
+              mountPath: /etc/ssl/certs
+              readOnly: true
+            - name: tls-keys
+              mountPath: /etc/ssl/private
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+        {{- if .Values.opa.sidecar }}
+        # ─────────────────────────────────────────────────────────────
+        # OPA Sidecar Container
+        # ─────────────────────────────────────────────────────────────
+        - name: opa
+          image: "{{ .Values.opa.image.repository }}:{{ .Values.opa.image.tag }}"
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          args:
+            - run
+            - --server
+            - --addr=:8181
+            - --log-level=info
+            - --config-file=/policies/config.yaml
+          ports:
+            - name: opa
+              containerPort: 8181
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: opa
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: opa
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          volumeMounts:
+            - name: opa-policies
+              mountPath: /policies
+              readOnly: true
+        {{- end }}
+      volumes:
+        - name: oci-config
+          secret:
+            secretName: {{ .Values.oci.configSecret }}
+            optional: true
+        - name: vault-token
+          secret:
+            secretName: {{ .Values.vault.hashicorp.secretName }}
+            optional: true
+        - name: tls-certs
+          secret:
+            secretName: {{ .Values.mTLS.certSecret.name }}
+            optional: true
+        - name: tls-keys
+          secret:
+            secretName: {{ .Values.mTLS.certSecret.name }}
+            optional: true
+        - name: opa-policies
+          configMap:
+            name: {{ include "oci-mcp-service.fullname" . }}-opa-policies
+            optional: true
+        - name: tmp
+          emptyDir: {}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

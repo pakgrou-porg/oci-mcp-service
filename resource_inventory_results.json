@@ -1,0 +1,127 @@
+{
+  "region": "us-ashburn-1",
+  "subscribed_regions": [
+    "us-ashburn-1"
+  ],
+  "compartments_with_resources": 5,
+  "total_resources": 17,
+  "resource_totals": {
+    "Compute Instances": 1,
+    "Virtual Cloud Networks": 5,
+    "Subnets": 5,
+    "Object Storage Buckets": 5,
+    "Functions Applications": 1
+  },
+  "inventory": {
+    "ocid1.compartment.oc1..aaaaaaaa4n3vbs7sebwnre6wdkt5ollswui2wia6uvp3p5qgjhkscigfhbda": {
+      "Compute Instances": [
+        {
+          "name": "splunk-server",
+          "shape": "VM.Standard.E4.Flex",
+          "state": "STOPPED"
+        }
+      ],
+      "Virtual Cloud Networks": [
+        {
+          "name": "onug-network",
+          "cidr": "10.0.0.0/20",
+          "state": "AVAILABLE"
+        }
+      ],
+      "Subnets": [
+        {
+          "name": "Private Subnet-onug-network",
+          "cidr": "10.0.1.0/24"
+        },
+        {
+          "name": "Public Subnet-onug-network",
+          "cidr": "10.0.0.0/24"
+        }
+      ],
+      "Object Storage Buckets": [
+        {
+          "name": "Splunk",
+          "namespace": "idepky7gp31i"
+        },
+        {
+          "name": "oci-logs._apigateway.ocid1.compartment.oc1..aaaaaaaa4n3vbs7sebwnre6wdkt5ollswui2wia6uvp3p5qgjhkscigfhbda",
+          "namespace": "idepky7gp31i"
+        },
+        {
+          "name": "oci-logs._flowlogs.ocid1.compartment.oc1..aaaaaaaa4n3vbs7sebwnre6wdkt5ollswui2wia6uvp3p5qgjhkscigfhbda",
+          "namespace": "idepky7gp31i"
+        },
+        {
+          "name": "onug_demo_bucket_1",
+          "namespace": "idepky7gp31i"
+        }
+      ],
+      "Functions Applications": [
+        {
+          "name": "onug",
+          "state": "ACTIVE"
+        }
+      ]
+    },
+    "ocid1.compartment.oc1..aaaaaaaa7obeblddfzpmkmajfi6jir4posvkgipfop5fs76jhcjdon2chmxq": {
+      "Virtual Cloud Networks": [
+        {
+          "name": "vcn-20210917-1505",
+          "cidr": "10.0.0.0/16",
+          "state": "AVAILABLE"
+        }
+      ],
+      "Subnets": [
+        {
+          "name": "subnet-20210917-1505",
+          "cidr": "10.0.0.0/24"
+        }
+      ]
+    },
+    "ocid1.compartment.oc1..aaaaaaaa4mjuljdb67lmehlkrmtethwa4gp5cxykxrtvgsajn6f2haxxd33a": {
+      "Virtual Cloud Networks": [
+        {
+          "name": "20220329_1430_vcn",
+          "cidr": "10.0.0.0/16",
+          "state": "AVAILABLE"
+        }
+      ]
+    },
+    "ocid1.compartment.oc1..aaaaaaaaad2s7eyoo626gkau3dq3qwnvrfftcbzlzyulolfa7aint36c5h3q": {
+      "Virtual Cloud Networks": [
+        {
+          "name": "VCN-waLDemo-Pub",
+          "cidr": "10.10.0.0/16",
+          "state": "AVAILABLE"
+        }
+      ],
+      "Subnets": [
+        {
+          "name": "Inbound-Subnet-Pub",
+          "cidr": "10.10.0.0/24"
+        }
+      ]
+    },
+    "ocid1.compartment.oc1..aaaaaaaaasm5th4zxvv7kz7f23q5w5t5gp2qyw3uuihaxyhkhstps4nlghqq": {
+      "Virtual Cloud Networks": [
+        {
+          "name": "Zones_Demo_VCN",
+          "cidr": "1.0.0.0/16",
+          "state": "AVAILABLE"
+        }
+      ],
+      "Subnets": [
+        {
+          "name": "Zones_Demo_1_Subnet",
+          "cidr": "1.0.0.0/16"
+        }
+      ],
+      "Object Storage Buckets": [
+        {
+          "name": "bucket-20241029-1254",
+          "namespace": "idepky7gp31i"
+        }
+      ]
+    }
+  }
+}

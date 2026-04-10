@@ -1,0 +1,326 @@
+{
+  "tenancy": "ocid1.tenancy.oc1..aaaaaaaa4yalk3rotsz2d5enoxul4q5mldkbz562dcehkqjpdqe4apvlcxpq",
+  "home_region": "us-ashburn-1",
+  "subscribed_regions": [
+    "us-ashburn-1",
+    "uk-london-1",
+    "us-phoenix-1"
+  ],
+  "grand_total_resources": 34,
+  "grand_resource_totals": {
+    "Compute Instances": 1,
+    "Virtual Cloud Networks": 12,
+    "Subnets": 14,
+    "Object Storage Buckets": 6,
+    "Functions Applications": 1
+  },
+  "regions": {
+    "us-ashburn-1": {
+      "inventory": {
+        "ocid1.compartment.oc1..aaaaaaaa4n3vbs7sebwnre6wdkt5ollswui2wia6uvp3p5qgjhkscigfhbda": {
+          "Compute Instances": [
+            {
+              "name": "splunk-server",
+              "shape": "VM.Standard.E4.Flex",
+              "state": "STOPPED"
+            }
+          ],
+          "Virtual Cloud Networks": [
+            {
+              "name": "onug-network",
+              "cidr": "10.0.0.0/20",
+              "state": "AVAILABLE"
+            }
+          ],
+          "Subnets": [
+            {
+              "name": "Private Subnet-onug-network",
+              "cidr": "10.0.1.0/24"
+            },
+            {
+              "name": "Public Subnet-onug-network",
+              "cidr": "10.0.0.0/24"
+            }
+          ],
+          "Object Storage Buckets": [
+            {
+              "name": "Splunk",
+              "namespace": "idepky7gp31i"
+            },
+            {
+              "name": "oci-logs._apigateway.ocid1.compartment.oc1..aaaaaaaa4n3vbs7sebwnre6wdkt5ollswui2wia6uvp3p5qgjhkscigfhbda",
+              "namespace": "idepky7gp31i"
+            },
+            {
+              "name": "oci-logs._flowlogs.ocid1.compartment.oc1..aaaaaaaa4n3vbs7sebwnre6wdkt5ollswui2wia6uvp3p5qgjhkscigfhbda",
+              "namespace": "idepky7gp31i"
+            },
+            {
+              "name": "onug_demo_bucket_1",
+              "namespace": "idepky7gp31i"
+            }
+          ],
+          "Functions Applications": [
+            {
+              "name": "onug",
+              "state": "ACTIVE"
+            }
+          ]
+        },
+        "ocid1.compartment.oc1..aaaaaaaa7obeblddfzpmkmajfi6jir4posvkgipfop5fs76jhcjdon2chmxq": {
+          "Virtual Cloud Networks": [
+            {
+              "name": "vcn-20210917-1505",
+              "cidr": "10.0.0.0/16",
+              "state": "AVAILABLE"
+            }
+          ],
+          "Subnets": [
+            {
+              "name": "subnet-20210917-1505",
+              "cidr": "10.0.0.0/24"
+            }
+          ]
+        },
+        "ocid1.compartment.oc1..aaaaaaaa4mjuljdb67lmehlkrmtethwa4gp5cxykxrtvgsajn6f2haxxd33a": {
+          "Virtual Cloud Networks": [
+            {
+              "name": "20220329_1430_vcn",
+              "cidr": "10.0.0.0/16",
+              "state": "AVAILABLE"
+            }
+          ]
+        },
+        "ocid1.compartment.oc1..aaaaaaaaad2s7eyoo626gkau3dq3qwnvrfftcbzlzyulolfa7aint36c5h3q": {
+          "Virtual Cloud Networks": [
+            {
+              "name": "VCN-waLDemo-Pub",
+              "cidr": "10.10.0.0/16",
+              "state": "AVAILABLE"
+            }
+          ],
+          "Subnets": [
+            {
+              "name": "Inbound-Subnet-Pub",
+              "cidr": "10.10.0.0/24"
+            }
+          ]
+        },
+        "ocid1.compartment.oc1..aaaaaaaaasm5th4zxvv7kz7f23q5w5t5gp2qyw3uuihaxyhkhstps4nlghqq": {
+          "Virtual Cloud Networks": [
+            {
+              "name": "Zones_Demo_VCN",
+              "cidr": "1.0.0.0/16",
+              "state": "AVAILABLE"
+            }
+          ],
+          "Subnets": [
+            {
+              "name": "Zones_Demo_1_Subnet",
+              "cidr": "1.0.0.0/16"
+            }
+          ],
+          "Object Storage Buckets": [
+            {
+              "name": "bucket-20241029-1254",
+              "namespace": "idepky7gp31i"
+            }
+          ]
+        }
+      },
+      "totals": {
+        "Compute Instances": 1,
+        "Virtual Cloud Networks": 5,
+        "Subnets": 5,
+        "Object Storage Buckets": 5,
+        "Functions Applications": 1
+      },
+      "compartments": 14,
+      "compartment_map": {
+        "ocid1.compartment.oc1..aaaaaaaa7obeblddfzpmkmajfi6jir4posvkgipfop5fs76jhcjdon2chmxq": "cg_demo_9202021",
+        "ocid1.compartment.oc1..aaaaaaaa4mjuljdb67lmehlkrmtethwa4gp5cxykxrtvgsajn6f2haxxd33a": "cgDemo_Compartment",
+        "ocid1.compartment.oc1..aaaaaaaagxwd7lquluuyucew77reiwc54xifg5bdcndngt4oyxrcabcwpega": "cgDemo_RestrictedAccess",
+        "ocid1.compartment.oc1..aaaaaaaanuh7avdlf264kzbhcfixjja3wa2xrsmywcwytqtn54v4ove6dnta": "DeveloperLive",
+        "ocid1.compartment.oc1..aaaaaaaaeaecs3bj6oxbjmdqwc23zclll3ioft3sxed67todsnuyermnp7ua": "ManagedCompartmentForPaaS",
+        "ocid1.compartment.oc1..aaaaaaaa4n3vbs7sebwnre6wdkt5ollswui2wia6uvp3p5qgjhkscigfhbda": "onug",
+        "ocid1.compartment.oc1..aaaaaaaar6xtcogxxcs4nzg3ctpegtl4ik75odiwuosr4v5rdiqkv6ni2lkq": "secureShop_LB_Compartment",
+        "ocid1.compartment.oc1..aaaaaaaazzp4x5syez2xbik4pu5fwcdic7msskxwkamlnuaefd4ec6kk647q": "smpathak",
+        "ocid1.compartment.oc1..aaaaaaaaoylhzcujapmyna337gvtqcfwjnoccowd7tkin5sco2qspucj532a": "szDemo_SecurityZone",
+        "ocid1.compartment.oc1..aaaaaaaaskceynbqmndml3wltdd57d5kfo4ncancruvbd7g4sq6ogyq6ytqa": "szDns",
+        "ocid1.compartment.oc1..aaaaaaaai665hr4eylbskxor6f4lrvhi2ruef2raewgrsj5bzarouofowoga": "wafRetirementApp",
+        "ocid1.compartment.oc1..aaaaaaaaad2s7eyoo626gkau3dq3qwnvrfftcbzlzyulolfa7aint36c5h3q": "waLDemo",
+        "ocid1.compartment.oc1..aaaaaaaaasm5th4zxvv7kz7f23q5w5t5gp2qyw3uuihaxyhkhstps4nlghqq": "Zones_Demo_1",
+        "ocid1.compartment.oc1..aaaaaaaauy7mxnry7zdxyiuwhl2pihzh634p2nmg7dqwakff76ybt5fx3iya": "Zones_Demo_2",
+        "ocid1.tenancy.oc1..aaaaaaaa4yalk3rotsz2d5enoxul4q5mldkbz562dcehkqjpdqe4apvlcxpq": "cgdemo (Root)"
+      }
+    },
+    "uk-london-1": {
+      "inventory": {
+        "ocid1.compartment.oc1..aaaaaaaanuh7avdlf264kzbhcfixjja3wa2xrsmywcwytqtn54v4ove6dnta": {
+          "Virtual Cloud Networks": [
+            {
+              "name": "oke-vcn-quick-OKE_cluster1-93958c2a8",
+              "cidr": "10.0.0.0/16",
+              "state": "AVAILABLE"
+            },
+            {
+              "name": "vcn-20210708-2221",
+              "cidr": "10.0.0.0/16",
+              "state": "AVAILABLE"
+            }
+          ],
+          "Subnets": [
+            {
+              "name": "oke-nodesubnet-quick-OKE_cluster1-93958c2a8-regional",
+              "cidr": "10.0.10.0/24"
+            },
+            {
+              "name": "oke-svclbsubnet-quick-OKE_cluster1-93958c2a8-regional",
+              "cidr": "10.0.20.0/24"
+            },
+            {
+              "name": "oke-k8sApiEndpoint-subnet-quick-OKE_cluster1-93958c2a8-regional",
+              "cidr": "10.0.0.0/28"
+            },
+            {
+              "name": "subnet-20210708-2221",
+              "cidr": "10.0.0.0/24"
+            }
+          ]
+        },
+        "ocid1.compartment.oc1..aaaaaaaar6xtcogxxcs4nzg3ctpegtl4ik75odiwuosr4v5rdiqkv6ni2lkq": {
+          "Virtual Cloud Networks": [
+            {
+              "name": "mushop-lb-mkj0",
+              "cidr": "10.2.0.0/16",
+              "state": "AVAILABLE"
+            }
+          ],
+          "Subnets": [
+            {
+              "name": "mushop-lb-mkj0",
+              "cidr": "10.2.22.0/24"
+            }
+          ]
+        },
+        "ocid1.compartment.oc1..aaaaaaaaoylhzcujapmyna337gvtqcfwjnoccowd7tkin5sco2qspucj532a": {
+          "Virtual Cloud Networks": [
+            {
+              "name": "szDemo_Vcn_20200826_1535",
+              "cidr": "10.0.1.0/24",
+              "state": "AVAILABLE"
+            }
+          ],
+          "Subnets": [
+            {
+              "name": "szDemo_Subnet_20200826_1536",
+              "cidr": "10.0.1.0/27"
+            }
+          ]
+        },
+        "ocid1.compartment.oc1..aaaaaaaai665hr4eylbskxor6f4lrvhi2ruef2raewgrsj5bzarouofowoga": {
+          "Virtual Cloud Networks": [
+            {
+              "name": "vcn-20210317-1458",
+              "cidr": "10.0.0.0/16",
+              "state": "AVAILABLE"
+            }
+          ],
+          "Subnets": [
+            {
+              "name": "subnet-20210317-1458",
+              "cidr": "10.0.0.0/24"
+            }
+          ]
+        },
+        "ocid1.compartment.oc1..aaaaaaaagxwd7lquluuyucew77reiwc54xifg5bdcndngt4oyxrcabcwpega": {
+          "Object Storage Buckets": [
+            {
+              "name": "customerDataBackup",
+              "namespace": "idepky7gp31i"
+            }
+          ]
+        }
+      },
+      "totals": {
+        "Virtual Cloud Networks": 5,
+        "Subnets": 7,
+        "Object Storage Buckets": 1
+      },
+      "compartments": 14,
+      "compartment_map": {
+        "ocid1.compartment.oc1..aaaaaaaa7obeblddfzpmkmajfi6jir4posvkgipfop5fs76jhcjdon2chmxq": "cg_demo_9202021",
+        "ocid1.compartment.oc1..aaaaaaaa4mjuljdb67lmehlkrmtethwa4gp5cxykxrtvgsajn6f2haxxd33a": "cgDemo_Compartment",
+        "ocid1.compartment.oc1..aaaaaaaagxwd7lquluuyucew77reiwc54xifg5bdcndngt4oyxrcabcwpega": "cgDemo_RestrictedAccess",
+        "ocid1.compartment.oc1..aaaaaaaanuh7avdlf264kzbhcfixjja3wa2xrsmywcwytqtn54v4ove6dnta": "DeveloperLive",
+        "ocid1.compartment.oc1..aaaaaaaaeaecs3bj6oxbjmdqwc23zclll3ioft3sxed67todsnuyermnp7ua": "ManagedCompartmentForPaaS",
+        "ocid1.compartment.oc1..aaaaaaaa4n3vbs7sebwnre6wdkt5ollswui2wia6uvp3p5qgjhkscigfhbda": "onug",
+        "ocid1.compartment.oc1..aaaaaaaar6xtcogxxcs4nzg3ctpegtl4ik75odiwuosr4v5rdiqkv6ni2lkq": "secureShop_LB_Compartment",
+        "ocid1.compartment.oc1..aaaaaaaazzp4x5syez2xbik4pu5fwcdic7msskxwkamlnuaefd4ec6kk647q": "smpathak",
+        "ocid1.compartment.oc1..aaaaaaaaoylhzcujapmyna337gvtqcfwjnoccowd7tkin5sco2qspucj532a": "szDemo_SecurityZone",
+        "ocid1.compartment.oc1..aaaaaaaaskceynbqmndml3wltdd57d5kfo4ncancruvbd7g4sq6ogyq6ytqa": "szDns",
+        "ocid1.compartment.oc1..aaaaaaaai665hr4eylbskxor6f4lrvhi2ruef2raewgrsj5bzarouofowoga": "wafRetirementApp",
+        "ocid1.compartment.oc1..aaaaaaaaad2s7eyoo626gkau3dq3qwnvrfftcbzlzyulolfa7aint36c5h3q": "waLDemo",
+        "ocid1.compartment.oc1..aaaaaaaaasm5th4zxvv7kz7f23q5w5t5gp2qyw3uuihaxyhkhstps4nlghqq": "Zones_Demo_1",
+        "ocid1.compartment.oc1..aaaaaaaauy7mxnry7zdxyiuwhl2pihzh634p2nmg7dqwakff76ybt5fx3iya": "Zones_Demo_2",
+        "ocid1.tenancy.oc1..aaaaaaaa4yalk3rotsz2d5enoxul4q5mldkbz562dcehkqjpdqe4apvlcxpq": "cgdemo (Root)"
+      }
+    },
+    "us-phoenix-1": {
+      "inventory": {
+        "ocid1.compartment.oc1..aaaaaaaazzp4x5syez2xbik4pu5fwcdic7msskxwkamlnuaefd4ec6kk647q": {
+          "Virtual Cloud Networks": [
+            {
+              "name": "vcn-20240717-1801",
+              "cidr": "10.0.0.0/16",
+              "state": "AVAILABLE"
+            }
+          ],
+          "Subnets": [
+            {
+              "name": "subnet-20240717-1801",
+              "cidr": "10.0.0.0/24"
+            }
+          ]
+        },
+        "ocid1.compartment.oc1..aaaaaaaaad2s7eyoo626gkau3dq3qwnvrfftcbzlzyulolfa7aint36c5h3q": {
+          "Virtual Cloud Networks": [
+            {
+              "name": "vcn-20250701-0135",
+              "cidr": "10.0.0.0/16",
+              "state": "AVAILABLE"
+            }
+          ],
+          "Subnets": [
+            {
+              "name": "subnet-20250701-0135",
+              "cidr": "10.0.0.0/24"
+            }
+          ]
+        }
+      },
+      "totals": {
+        "Virtual Cloud Networks": 2,
+        "Subnets": 2
+      },
+      "compartments": 14,
+      "compartment_map": {
+        "ocid1.compartment.oc1..aaaaaaaa7obeblddfzpmkmajfi6jir4posvkgipfop5fs76jhcjdon2chmxq": "cg_demo_9202021",
+        "ocid1.compartment.oc1..aaaaaaaa4mjuljdb67lmehlkrmtethwa4gp5cxykxrtvgsajn6f2haxxd33a": "cgDemo_Compartment",
+        "ocid1.compartment.oc1..aaaaaaaagxwd7lquluuyucew77reiwc54xifg5bdcndngt4oyxrcabcwpega": "cgDemo_RestrictedAccess",
+        "ocid1.compartment.oc1..aaaaaaaanuh7avdlf264kzbhcfixjja3wa2xrsmywcwytqtn54v4ove6dnta": "DeveloperLive",
+        "ocid1.compartment.oc1..aaaaaaaaeaecs3bj6oxbjmdqwc23zclll3ioft3sxed67todsnuyermnp7ua": "ManagedCompartmentForPaaS",
+        "ocid1.compartment.oc1..aaaaaaaa4n3vbs7sebwnre6wdkt5ollswui2wia6uvp3p5qgjhkscigfhbda": "onug",
+        "ocid1.compartment.oc1..aaaaaaaar6xtcogxxcs4nzg3ctpegtl4ik75odiwuosr4v5rdiqkv6ni2lkq": "secureShop_LB_Compartment",
+        "ocid1.compartment.oc1..aaaaaaaazzp4x5syez2xbik4pu5fwcdic7msskxwkamlnuaefd4ec6kk647q": "smpathak",
+        "ocid1.compartment.oc1..aaaaaaaaoylhzcujapmyna337gvtqcfwjnoccowd7tkin5sco2qspucj532a": "szDemo_SecurityZone",
+        "ocid1.compartment.oc1..aaaaaaaaskceynbqmndml3wltdd57d5kfo4ncancruvbd7g4sq6ogyq6ytqa": "szDns",
+        "ocid1.compartment.oc1..aaaaaaaai665hr4eylbskxor6f4lrvhi2ruef2raewgrsj5bzarouofowoga": "wafRetirementApp",
+        "ocid1.compartment.oc1..aaaaaaaaad2s7eyoo626gkau3dq3qwnvrfftcbzlzyulolfa7aint36c5h3q": "waLDemo",
+        "ocid1.compartment.oc1..aaaaaaaaasm5th4zxvv7kz7f23q5w5t5gp2qyw3uuihaxyhkhstps4nlghqq": "Zones_Demo_1",
+        "ocid1.compartment.oc1..aaaaaaaauy7mxnry7zdxyiuwhl2pihzh634p2nmg7dqwakff76ybt5fx3iya": "Zones_Demo_2",
+        "ocid1.tenancy.oc1..aaaaaaaa4yalk3rotsz2d5enoxul4q5mldkbz562dcehkqjpdqe4apvlcxpq": "cgdemo (Root)"
+      }
+    }
+  }
+}

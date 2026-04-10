@@ -1,0 +1,25 @@
+{
+  "us-phoenix-1": {
+    "subnets": [
+      {
+        "name": "subnet-20240717-1801",
+        "id": "ocid1.subnet.oc1.phx.aaaaaaaanu3wvwv6pkidbjlyodrcackuvjwvnxcpqtcizjmptzarde5bti5q",
+        "vcn_id": "ocid1.vcn.oc1.phx.amaaaaaatr7ig7aawo24fbyqdphtinvhn2ohf6csbipvu7efomgdyqobkbsa",
+        "cidr": "10.0.0.0/24"
+      }
+    ],
+    "vcns": [
+      {
+        "name": "vcn-20240717-1801",
+        "id": "ocid1.vcn.oc1.phx.amaaaaaatr7ig7aawo24fbyqdphtinvhn2ohf6csbipvu7efomgdyqobkbsa",
+        "cidr": "10.0.0.0/16"
+      }
+    ],
+    "instances": [],
+    "db_systems": [],
+    "autonomous_dbs": [],
+    "oke_clusters": [],
+    "load_balancers": [],
+    "functions": []
+  }
+}
