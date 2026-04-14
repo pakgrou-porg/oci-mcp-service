@@ -1,13 +1,13 @@
 # OCI MCP Service
 
-**Version:** 0.5.0 (Sprint 5 Complete)  
+**Version:** 0.6.0 (Sprint 6 Complete — Identity Domains & Enhanced IAM)  
 **Status:** Production Ready ✅  
-**License:** MIT  
+**License:** Apache 2.0  
 **Python:** 3.11+
 
-[![CI/CD](https://github.com/oci-admin-skill/mcp-service/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/oci-admin-skill/mcp-service/actions)
-[![Test Coverage](https://img.shields.io/badge/coverage-81.5%25-brightgreen)](https://github.com/oci-admin-skill/mcp-service)
-[![MCP Tools](https://img.shields.io/badge/tools-77-blue)](https://github.com/oci-admin-skill/mcp-service)
+[![CI/CD](https://github.com/pakgrou-porg/oci-mcp-service/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/pakgrou-porg/oci-mcp-service/actions)
+[![Test Coverage](https://img.shields.io/badge/coverage-82%25-brightgreen)](https://github.com/pakgrou-porg/oci-mcp-service)
+[![MCP Tools](https://img.shields.io/badge/tools-105-blue)](https://github.com/pakgrou-porg/oci-mcp-service)
 
 ---
 
@@ -17,9 +17,10 @@ The OCI MCP Service provides a Model Context Protocol (MCP) server for Oracle Cl
 
 **Key Capabilities:**
 - ✅ **Multi-Region Support** — Operate across all subscribed OCI regions (us-ashburn-1, uk-london-1, us-phoenix-1, etc.)
+- ✅ **Identity Domains** — Primary and Secondary Identity Domain support with federated identity (SAML 2.0, OIDC)
 - ✅ **Dependency Analysis** — Safe resource deletion with cross-compartment dependency detection
 - ✅ **Security-First Design** — mTLS, OPA policy enforcement, Vault secrets management, audit trails
-- ✅ **77 MCP Tools** — Compute, Network, Storage, Database, OKE, IAM, Security, Cost, Monitoring, Audit
+- ✅ **105 MCP Tools** — Compute, Network, Storage, Database, OKE, IAM, Identity Domains, Security, Cost, Monitoring, Audit
 - ✅ **Observability** — Prometheus metrics, structured JSON logging, request tracing
 
 ---
@@ -105,8 +106,42 @@ flowchart LR
 
 ---
 
-## MCP Tools Catalog (77 Tools)
+## MCP Tools Catalog (105 Tools — v0.6.0)
 
+### Identity Domains (28 tools) — NEW v0.6.0
+
+| Tool | Description | Write-Scope |
+|------|-------------|-------------|
+| `oci_list_identity_domains` | List all identity domains (primary + secondary) | Read |
+| `oci_get_identity_domain` | Get identity domain details by OCID | Read |
+| `oci_detect_primary_domain` | Detect and return primary identity domain | Read |
+| `oci_list_secondary_domains` | List all secondary identity domains | Read |
+| `oci_get_domain_type` | Get domain type (PRIMARY/SECONDARY) | Read |
+| `oci_list_users_by_domain` | List users scoped to identity domain | Read |
+| `oci_get_user` | Get user details with optional domain context | Read |
+| `oci_create_user` | Create user in specific domain | ✅ Write |
+| `oci_update_user` | Update user attributes | ✅ Write |
+| `oci_delete_user` | Delete user | ✅ Write |
+| `oci_list_groups_by_domain` | List groups scoped to identity domain | Read |
+| `oci_get_group` | Get group details with optional domain context | Read |
+| `oci_create_group` | Create group in specific domain | ✅ Write |
+| `oci_add_user_to_group` | Add user to group | ✅ Write |
+| `oci_remove_user_from_group` | Remove user from group | ✅ Write |
+| `oci_list_group_members` | List all members of a group | Read |
+| `oci_list_identity_providers` | List all identity providers (SAML, OIDC) | Read |
+| `oci_get_identity_provider` | Get identity provider details | Read |
+| `oci_list_idp_mappings` | List IdP group mappings | Read |
+| `oci_create_idp_mapping` | Map IdP group to OCI group | ✅ Write |
+| `oci_list_policies_by_domain` | List IAM policies scoped to identity domain | Read |
+| `oci_validate_policy_syntax` | Validate policy syntax before creation | Read |
+| `oci_policy_simulate` | Simulate policy effect without applying | Read |
+| `oci_get_user_mfa_status` | Check MFA enrollment status for user | Read |
+| `oci_enable_user_mfa` | Enable MFA for user | ✅ Write |
+| `oci_disable_user_mfa` | Disable MFA (confirmation required) | ✅ Write |
+| `oci_get_identity_domain_security_settings` | Get domain security policies | Read |
+| `oci_update_identity_domain_security_settings` | Update domain security settings | ✅ Write |
+
+### Foundation (6 tools)
 ### Foundation (6 tools)
 
 | Tool | Description | Write-Scope |
@@ -631,14 +666,14 @@ mypy mcp_service/
 
 ## Version History
 
-| Version | Date | Changes |
-|---------|------|---------|
-| **0.5.0** | 2026-04-09 | Multi-region support, dependency analysis, 77 tools, Docker/Helm/CI-CD |
-| 0.4.0 | 2026-04-08 | Security tools (Cloud Guard, Security Zones, ZTPR), 68 tools |
-| 0.3.0 | 2026-04-07 | IAM tools, OKE tools, 57 tools |
-| 0.2.0 | 2026-04-06 | Compute, Network, Storage tools, 45 tools |
-| 0.1.0 | 2026-04-05 | Foundation (compartments, health, mTLS), 14 tools |
-
+| Version | Date | Sprint | Changes |
+|---------|------|--------|----------|
+| **0.6.0** | 2026-04-10 | Sprint 6 | **Identity Domains** — 28 new tools, federated identity (SAML/OIDC), MFA management, policy simulation, 549 tests @ 82% coverage |
+| 0.5.0 | 2026-04-09 | Sprint 5 | Multi-region support, dependency analysis, 77 tools, Docker/Helm/CI-CD |
+| 0.4.0 | 2026-04-08 | Sprint 4 | Security tools (Cloud Guard, Security Zones, ZTPR), 68 tools |
+| 0.3.0 | 2026-04-07 | Sprint 3 | IAM tools, OKE tools, 57 tools |
+| 0.2.0 | 2026-04-06 | Sprint 2 | Compute, Network, Storage tools, 45 tools |
+| 0.1.0 | 2026-04-05 | Sprint 1 | Foundation (compartments, health, mTLS), 14 tools |
 ---
 
 ## License
@@ -656,4 +691,4 @@ MIT License — See [LICENSE](LICENSE) for details.
 
 ---
 
-**🏆 Sprint 5 Complete — Production Ready for Enterprise Deployment**
+🏆 Sprint 6 Complete — Identity Domains & Enhanced IAM Ready for Enterprise Deployment**

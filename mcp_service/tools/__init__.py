@@ -5,6 +5,8 @@ from ..oci.client_factory import OCIClientFactory
 from .compartments import CompartmentService
 from .compute import ComputeService
 from .network import NetworkService
+from .identity_domains import IdentityDomainService
+from .identity_providers import IdentityProviderService
 
 def register_compartment_tools(mcp: FastMCP, factory: OCIClientFactory) -> None:
     """Register all compartment tools with FastMCP server. Satisfies: AC-10, ADR-002."""
@@ -376,6 +378,44 @@ def register_iam_tools(mcp, factory):
         """Evaluate whether policies permit a given action on a resource type."""
         return service.evaluate_policy(compartment_id, action, resource_type)
 
+def register_iam_enhanced_tools(mcp, factory):
+    """Register IAM Enhanced policy management tools. MCP-6-005."""
+    service = IAMService(factory)
+
+    @mcp.tool()
+    def oci_list_policies_by_domain(
+        domain_id: str,
+        compartment_id: str = None,
+        lifecycle_state: str = "ACTIVE",
+        limit: int = 100,
+    ) -> list:
+        """List policies scoped to identity domain. MCP-6-005, AC-01."""
+        return service.list_policies_by_domain(
+            domain_id, compartment_id=compartment_id,
+            lifecycle_state=lifecycle_state, limit=limit
+        )
+
+    @mcp.tool()
+    def oci_validate_policy_syntax(
+        policy_text: str,
+        domain_id: str = None,
+    ) -> dict:
+        """Validate policy statement syntax before creation. MCP-6-005, AC-02."""
+        return service.validate_policy_syntax(policy_text, domain_id=domain_id)
+
+    @mcp.tool()
+    def oci_policy_simulate(
+        policy_text: str,
+        user_id: str,
+        resource: str,
+        action: str = None,
+        domain_id: str = None,
+    ) -> dict:
+        """Simulate policy effect without applying. MCP-6-005, AC-03."""
+        return service.policy_simulate(
+            policy_text, user_id, resource, action=action, domain_id=domain_id
+        )
+
 
 from .ztpr import ZTPRService
 
@@ -718,4 +758,198 @@ def register_audit_tools(mcp: FastMCP, factory: OCIClientFactory) -> None:
         return service.search_audit_events(
             compartment_id, start_time, end_time,
             action=action, resource_name=resource_name, limit=limit
+        )
+
+
+def register_identity_domain_tools(mcp: FastMCP, factory: OCIClientFactory) -> None:
+    """Register all identity domain tools with FastMCP server. MCP-6-001."""
+    from typing import Optional
+    service = IdentityDomainService(factory)
+    
+    @mcp.tool()
+    def oci_list_identity_domains(
+        lifecycle_state: str = "ACTIVE",
+        limit: int = 100,
+    ) -> list:
+        """List all identity domains in tenancy. MCP-6-001, AC-01."""
+        return service.list_identity_domains(
+            lifecycle_state=lifecycle_state,
+            limit=limit,
+        )
+    
+    @mcp.tool()
+    def oci_get_identity_domain(domain_id: str) -> dict:
+        """Get identity domain details by OCID. MCP-6-001, AC-02."""
+        return service.get_identity_domain(domain_id)
+    
+    @mcp.tool()
+    def oci_detect_primary_domain() -> Optional[str]:
+        """Detect and return the primary identity domain OCID. MCP-6-001, AC-03."""
+        return service.detect_primary_domain()
+    
+    @mcp.tool()
+    def oci_list_secondary_domains() -> list:
+        """List all secondary (non-primary) identity domains. MCP-6-001, AC-04."""
+        return service.list_secondary_domains()
+    
+    @mcp.tool()
+    def oci_get_domain_type(domain_id: str) -> str:
+        """Get domain type (OCI_NATIVE or FEDERATED). MCP-6-001, AC-05."""
+        return service.get_domain_type(domain_id)
+    
+    @mcp.tool()
+    def oci_get_user_mfa_status(user_id: str) -> dict:
+        """Check MFA enrollment status for a user. MCP-6-006, AC-01."""
+        return service.get_user_mfa_status(user_id)
+    
+    @mcp.tool()
+    def oci_enable_user_mfa(user_id: str) -> dict:
+        """Enable MFA for a user. MCP-6-006, AC-02."""
+        return service.enable_user_mfa(user_id)
+    
+    @mcp.tool()
+    def oci_disable_user_mfa(user_id: str, confirm: bool = False) -> bool:
+        """Disable MFA for a user. Requires confirm=True. MCP-6-006, AC-03."""
+        return service.disable_user_mfa(user_id, confirmation=confirm)
+    
+    @mcp.tool()
+    def oci_get_identity_domain_security_settings(domain_id: str) -> dict:
+        """Get security policies for an identity domain. MCP-6-006, AC-04."""
+        return service.get_identity_domain_security_settings(domain_id)
+    
+    @mcp.tool()
+    def oci_update_identity_domain_security_settings(
+        domain_id: str,
+        settings: dict,
+        confirm: bool = False,
+    ) -> dict:
+        """Update security settings for an identity domain. Requires confirm=True. MCP-6-006, AC-05."""
+        return service.update_identity_domain_security_settings(
+            domain_id, settings, confirmation=confirm
+        )
+
+def register_identity_user_tools(mcp: FastMCP, factory: OCIClientFactory) -> None:
+    """Register all identity user management tools with FastMCP server. MCP-6-002."""
+    from typing import Optional
+    service = IdentityDomainService(factory)
+    
+    @mcp.tool()
+    def oci_list_users_by_domain(
+        domain_id: str,
+        lifecycle_state: str = "ACTIVE",
+        limit: int = 100,
+    ) -> list:
+        """List users filtered by identity domain. MCP-6-002, AC-01."""
+        return service.list_users_by_domain(
+            domain_id, lifecycle_state=lifecycle_state, limit=limit
+        )
+    
+    @mcp.tool()
+    def oci_get_user(user_id: str, domain_id: str = None) -> dict:
+        """Get user details by OCID with optional domain context. MCP-6-002, AC-02."""
+        return service.get_user(user_id, domain_id=domain_id)
+    
+    @mcp.tool()
+    def oci_create_user(
+        email: str,
+        display_name: str,
+        domain_id: str,
+    ) -> dict:
+        """Create user in specific identity domain. MCP-6-002, AC-03."""
+        return service.create_user(email, display_name, domain_id)
+    
+    @mcp.tool()
+    def oci_update_user(user_id: str, attributes: dict) -> dict:
+        """Update user attributes. MCP-6-002, AC-04."""
+        return service.update_user(user_id, attributes)
+    
+    @mcp.tool()
+    def oci_delete_user(user_id: str, confirm_deletion: bool = False) -> bool:
+        """Delete user (requires confirm_deletion=True). MCP-6-002, AC-05."""
+        return service.delete_user(user_id, confirmation=confirm_deletion)
+
+
+def register_identity_group_tools(mcp: FastMCP, factory: OCIClientFactory) -> None:
+    """Register all identity group management tools with FastMCP server. MCP-6-003."""
+    service = IdentityDomainService(factory)
+    
+    @mcp.tool()
+    def oci_list_groups_by_domain(
+        domain_id: str,
+        lifecycle_state: str = "ACTIVE",
+        limit: int = 100,
+    ) -> list:
+        """List groups filtered by identity domain. MCP-6-003, AC-01."""
+        return service.list_groups_by_domain(
+            domain_id, lifecycle_state=lifecycle_state, limit=limit
+        )
+    
+    @mcp.tool()
+    def oci_get_group(group_id: str, domain_id: str = None) -> dict:
+        """Get group details by OCID with optional domain context. MCP-6-003, AC-02."""
+        return service.get_group(group_id, domain_id=domain_id)
+    
+    @mcp.tool()
+    def oci_create_group(
+        name: str,
+        description: str,
+        domain_id: str,
+    ) -> dict:
+        """Create group in specific identity domain. MCP-6-003, AC-03."""
+        return service.create_group(name, description, domain_id)
+    
+    @mcp.tool()
+    def oci_add_user_to_group(user_id: str, group_id: str) -> bool:
+        """Add user to group. MCP-6-003, AC-04."""
+        return service.add_user_to_group(user_id, group_id)
+    
+    @mcp.tool()
+    def oci_remove_user_from_group(user_id: str, group_id: str) -> bool:
+        """Remove user from group. MCP-6-003, AC-05."""
+        return service.remove_user_from_group(user_id, group_id)
+    
+    @mcp.tool()
+    def oci_list_group_members(group_id: str) -> list:
+        """List all members of a group. MCP-6-003, AC-06."""
+        return service.list_group_members(group_id)
+
+
+def register_identity_provider_tools(mcp: FastMCP, factory: OCIClientFactory) -> None:
+    """Register all identity provider management tools with FastMCP server. MCP-6-004."""
+    service = IdentityProviderService(factory)
+    
+    @mcp.tool()
+    def oci_list_identity_providers(
+        lifecycle_state: str = "ACTIVE",
+        limit: int = 100,
+    ) -> list:
+        """List all identity providers (SAML 2.0, OIDC). MCP-6-004, AC-01."""
+        return service.list_identity_providers(
+            lifecycle_state=lifecycle_state,
+            limit=limit,
+        )
+    
+    @mcp.tool()
+    def oci_get_identity_provider(idp_id: str) -> dict:
+        """Get identity provider details by OCID. MCP-6-004, AC-02."""
+        return service.get_identity_provider(idp_id)
+    
+    @mcp.tool()
+    def oci_list_idp_mappings(idp_id: str) -> list:
+        """List identity provider group mappings. MCP-6-004, AC-03."""
+        return service.list_idp_mappings(idp_id)
+    
+    @mcp.tool()
+    def oci_create_idp_mapping(
+        idp_id: str,
+        idp_group_name: str,
+        oci_group_id: str,
+        description: str = "",
+    ) -> dict:
+        """Create identity provider group mapping. MCP-6-004, AC-04."""
+        return service.create_idp_mapping(
+            idp_id=idp_id,
+            idp_group_name=idp_group_name,
+            oci_group_id=oci_group_id,
+            description=description,
         )

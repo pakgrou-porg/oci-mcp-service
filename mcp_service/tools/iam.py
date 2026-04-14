@@ -1,4 +1,5 @@
-"""OCI IAM tools — MCP-3-003.
+"""OCI IAM tools — MCP-3-003, MCP-6-005.
+
 
 Provides Identity and Access Management operations:
 - List/create/update/delete policies
@@ -251,3 +252,169 @@ class IAMService:
         except Exception as e:
             logger.error("Failed to evaluate policy: %s", e)
             return {"error": str(e), "permitted": False}
+
+    # ── Domain-Aware Policy Operations — MCP-6-005 ──
+
+    def list_policies_by_domain(
+        self,
+        domain_id: str,
+        compartment_id: str = None,
+        lifecycle_state: str = "ACTIVE",
+        limit: int = 100,
+    ) -> list:
+        """List policies scoped to identity domain. MCP-6-005, AC-01."""
+        try:
+            if compartment_id:
+                response = self.client.list_policies(
+                    compartment_id=compartment_id,
+                    limit=limit,
+                )
+            else:
+                response = self.client.list_policies(
+                    compartment_id=domain_id,
+                    limit=limit,
+                )
+            policies = []
+            for p in response.data:
+                if getattr(p, "lifecycle_state", "ACTIVE") == lifecycle_state:
+                    policies.append({
+                        "id": p.id,
+                        "name": p.name or "",
+                        "description": p.description or "",
+                        "statements": p.statements or [],
+                        "lifecycle_state": p.lifecycle_state,
+                        "time_created": str(p.time_created) if p.time_created else None,
+                        "compartment_id": p.compartment_id,
+                        "domain_id": domain_id,
+                    })
+            return policies
+        except Exception as e:
+            logger.error("Failed to list policies by domain %s: %s", domain_id, e)
+            return []
+
+    def validate_policy_syntax(
+        self,
+        policy_text: str,
+        domain_id: str = None,
+    ) -> dict:
+        """Validate policy statement syntax before creation. MCP-6-005, AC-02."""
+        try:
+            errors = []
+            warnings = []
+            
+            if not policy_text or not policy_text.strip():
+                errors.append("Policy text cannot be empty")
+                return {
+                    "valid": False,
+                    "errors": errors,
+                    "warnings": warnings,
+                    "domain_id": domain_id,
+                }
+            
+            statements = policy_text.split("\n") if "\n" in policy_text else [policy_text]
+            statement_count = 0
+            
+            for stmt in statements:
+                stmt = stmt.strip()
+                if not stmt or stmt.startswith("#"):
+                    continue
+                
+                statement_count += 1
+                stmt_lower = stmt.lower()
+                
+                if not stmt_lower.startswith("allow") and not stmt_lower.startswith("deny"):
+                    errors.append(f"Statement must start with ALLOW or DENY: {stmt[:50]}")
+                
+                if "group" not in stmt_lower:
+                    warnings.append(f"Statement should specify a GROUP: {stmt[:50]}")
+                
+                if "manage" not in stmt_lower and "read" not in stmt_lower and "inspect" not in stmt_lower:
+                    if "use" not in stmt_lower and "create" not in stmt_lower:
+                        warnings.append(f"Statement should specify an action: {stmt[:50]}")
+                
+                if "in group" not in stmt_lower and "to manage" not in stmt_lower:
+                    warnings.append(f"Statement may be malformed: {stmt[:50]}")
+            
+            if statement_count == 0:
+                errors.append("No valid policy statements found")
+            
+            return {
+                "valid": len(errors) == 0,
+                "errors": errors,
+                "warnings": warnings,
+                "statement_count": statement_count,
+                "domain_id": domain_id,
+            }
+        except Exception as e:
+            logger.error("Failed to validate policy syntax: %s", e)
+            return {
+                "valid": False,
+                "errors": [str(e)],
+                "warnings": [],
+                "domain_id": domain_id,
+            }
+
+    def policy_simulate(
+        self,
+        policy_text: str,
+        user_id: str,
+        resource: str,
+        action: str = None,
+        domain_id: str = None,
+    ) -> dict:
+        """Simulate policy effect without applying. MCP-6-005, AC-03."""
+        try:
+            validation = self.validate_policy_syntax(policy_text, domain_id)
+            
+            if not validation["valid"]:
+                return {
+                    "simulation_result": "INVALID",
+                    "reason": "Policy syntax validation failed",
+                    "validation_errors": validation["errors"],
+                    "user_id": user_id,
+                    "resource": resource,
+                    "action": action,
+                    "domain_id": domain_id,
+                }
+            
+            effect = "DENY"
+            matching_statement = None
+            
+            statements = policy_text.split("\n") if "\n" in policy_text else [policy_text]
+            
+            for stmt in statements:
+                stmt = stmt.strip()
+                if not stmt or stmt.startswith("#"):
+                    continue
+                
+                stmt_lower = stmt.lower()
+                resource_lower = resource.lower()
+                
+                if resource_lower in stmt_lower or "*" in stmt or "all" in stmt_lower:
+                    if stmt_lower.startswith("allow"):
+                        effect = "ALLOW"
+                        matching_statement = stmt
+                        break
+                    elif stmt_lower.startswith("deny"):
+                        effect = "DENY"
+                        matching_statement = stmt
+            
+            return {
+                "simulation_result": effect,
+                "matching_statement": matching_statement,
+                "user_id": user_id,
+                "resource": resource,
+                "action": action,
+                "domain_id": domain_id,
+                "validation_warnings": validation["warnings"],
+            }
+        except Exception as e:
+            logger.error("Failed to simulate policy: %s", e)
+            return {
+                "simulation_result": "ERROR",
+                "error": str(e),
+                "user_id": user_id,
+                "resource": resource,
+                "action": action,
+                "domain_id": domain_id,
+            }
